@@ -1,0 +1,69 @@
+# Quadratic Time (O(n²))
+
+## What It Means
+Quadratic time means the runtime grows proportional to the square of the input size. If you double the input size, the work increases by four times.
+
+## Why It Matters (Interview Focus)
+- Many naive algorithms start at O(n²) and can be improved.
+- Interviewers often ask you to spot and optimize quadratic behavior.
+- For small inputs, O(n²) might be acceptable, but it fails to scale.
+
+## Common O(n²) Patterns
+- **Nested loops over the input:** Often used for comparisons between all pairs.
+- **Checking every pair of elements:** Like brute-force 2-sum or duplicate detection.
+- **Simple sorting algorithms:** Bubble sort, selection sort, and insertion sort.
+
+## Java Examples
+
+### Example: Pair Sum (Brute Force)
+```java
+public static boolean hasPairWithSum(int[] arr, int target) {
+    int n = arr.length;
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (arr[i] + arr[j] == target) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+```
+- Time: O(n²)
+- Space: O(1)
+
+### Example: Bubble Sort
+```java
+public static void bubbleSort(int[] arr) {
+    int n = arr.length;
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+}
+```
+- Time: O(n²)
+- Space: O(1)
+
+## Interview Tips
+- **Ask if the input is small enough** for an O(n²) solution (e.g., n <= 1000).
+- **Think about optimizations:** Can you use a hash table to reduce it to O(n)?
+- **Discuss trade-offs:** O(n²) can be simpler and use less space than a more complex O(n log n) solution.
+
+## How to Detect O(n²)
+- Look for nested loops where each loop iterates over most or all of the input.
+- If the algorithm compares each element with each other element, it’s likely O(n²).
+
+## Common Mistakes
+- Assuming all nested loops are O(n²) without checking if inner loops run fewer times.
+- Not considering that some nested-loop patterns can be optimized to O(n log n) or O(n).
+
+## Quick Checklist
+- Does the algorithm have two loops that each can run ~n times? ✅
+- Does it compare every pair of elements? ✅
+- Can you reduce the work with a better data structure (hashing, sorting)? 🔄

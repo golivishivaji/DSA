@@ -1,0 +1,71 @@
+# Logarithmic Time (O(log n))
+
+## What It Means
+An algorithm runs in logarithmic time when the number of steps grows slowly as input size increases. Specifically, each step reduces the remaining problem size by a constant factor (usually by half).
+
+## Why It’s Important (Interview Focus)
+- Interviewers love O(log n) because it shows you understand divide-and-conquer and efficient search.
+- Many real-world operations (searching, tree operations) rely on logarithmic complexity.
+- Recognizing O(log n) makes it easier to choose the right data structures for large inputs.
+
+## Common Patterns That Are O(log n)
+- **Divide and conquer:** Split the problem in half each time (binary search, merge sort’s divide step).
+- **Balanced trees:** Height is O(log n), so lookups/insertions/deletions are O(log n) (e.g., `TreeMap`, `TreeSet`).
+- **Binary search on answer:** Used when searching over a range of values (e.g., finding minimum feasible value with a predicate).
+
+## Java Examples
+
+### Binary Search (Sorted Array)
+```java
+public static int binarySearch(int[] arr, int target) {
+    int left = 0, right = arr.length - 1;
+    while (left <= right) {
+        int mid = left + (right - left) / 2;
+        if (arr[mid] == target) {
+            return mid;
+        } else if (arr[mid] < target) {
+            left = mid + 1;
+        } else {
+            right = mid - 1;
+        }
+    }
+    return -1;
+}
+```
+- Time: O(log n)
+- Space: O(1)
+
+### TreeMap Lookup (Balanced Tree)
+```java
+import java.util.TreeMap;
+
+TreeMap<String, Integer> map = new TreeMap<>();
+map.put("a", 1);
+int value = map.get("a"); // O(log n)
+```
+- `TreeMap` operations are O(log n) because the underlying structure is a red-black tree.
+
+## Key Interview Points
+- **Binary search requires sorted input**. If input is not sorted, you need to sort it (O(n log n)) first.
+- **Watch out for off-by-one bugs** in binary search (`left <= right`, `mid = left + (right-left)/2`).
+- **Log base doesn’t matter**: O(log₂ n), O(log₁₀ n), and O(log₁₆ n) are all O(log n).
+
+## When Logarithmic Time Appears
+- Searching in a balanced binary search tree (BST)
+- Heap operations (insert/extract) are O(log n)
+- Binary search on a monotonic function (searching a range of values)
+
+## Related Concepts
+- **Log-linear (O(n log n))**: Often comes from doing O(log n) work for each of n items (e.g., merge sort).
+- **Sublinear algorithms**: O(log n) is sublinear, meaning you don’t need to look at every input element.
+
+## Quick Interview Checklist
+- Can I split the input or search range by a constant factor each step? ✅
+- Is the input sorted or structured so I can halve the search space? ✅
+- Am I using a tree/heap where height ~ log n? ✅
+
+---
+
+### Quick Practice Question
+**Q:** What is the time complexity of finding an element in a `TreeSet`?
+**A:** O(log n) because `TreeSet` is backed by a balanced binary search tree.

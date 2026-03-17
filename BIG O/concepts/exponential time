@@ -1,0 +1,74 @@
+# Exponential Time (O(2^n), O(k^n))
+
+## What It Means
+Exponential time means the runtime grows exponentially with the input size. If you add one more element to the input, the work can roughly double (or worse).
+
+## Why It Matters (Interview Focus)
+- Exponential algorithms become unusable quickly as input grows.
+- Interviewers use exponential examples to test your ability to spot and optimize brute-force solutions.
+- Understanding exponential growth helps you decide when to use pruning, memoization, or approximation.
+
+## Common Exponential Patterns
+- **Brute-force recursion over all subsets or combinations** (e.g., generating all subsets of a set).
+- **Backtracking over all possibilities** (e.g., solving Sudoku, N-Queens).
+- **Recursive algorithms that branch multiple times** without reducing the problem size sufficiently.
+
+## Java Examples
+
+### Example: Subset Generation (Power Set)
+```java
+import java.util.ArrayList;
+import java.util.List;
+
+public static List<List<Integer>> subsets(int[] nums) {
+    List<List<Integer>> result = new ArrayList<>();
+    generate(nums, 0, new ArrayList<>(), result);
+    return result;
+}
+
+private static void generate(int[] nums, int index, List<Integer> current, List<List<Integer>> result) {
+    if (index == nums.length) {
+        result.add(new ArrayList<>(current));
+        return;
+    }
+    // Exclude
+    generate(nums, index + 1, current, result);
+    // Include
+    current.add(nums[index]);
+    generate(nums, index + 1, current, result);
+    current.remove(current.size() - 1);
+}
+```
+- Time: O(2^n)
+- Space: O(n) recursion depth + output size
+
+### Example: Fibonacci (Naive Recursion)
+```java
+public static int fib(int n) {
+    if (n <= 1) {
+        return n;
+    }
+    return fib(n - 1) + fib(n - 2);
+}
+```
+- Time: O(2^n)
+- Space: O(n) recursion depth
+
+## Interview Tips
+- **Always mention improvements:** Memoization (turns fib into O(n)) or pruning (in backtracking problems).
+- **Point out exponential growth:** Even small increases in `n` make the problem much harder.
+- **Explain when it’s acceptable:** When `n` is tiny (e.g., n <= 20) or when you’re asked to enumerate all solutions.
+
+## When Exponential is Unavoidable
+- Some problems are NP-hard; no known polynomial-time solution exists.
+- In these cases, we aim for heuristics, approximations, or exponential algorithms with pruning.
+
+## Common Mistakes
+- Not recognizing that recursion branches (fib, subsets) lead to exponential growth.
+- Assuming memoization doesn’t change time complexity (it usually does).
+- Forgetting to account for output size when generating all solutions (power set has 2^n results).
+
+## Quick Checklist
+- Does the algorithm explore all subsets/combinations/permutations? ✅
+- Does recursion branch into multiple calls without reducing input size significantly? ✅
+- Can memoization or pruning reduce work? 🔄

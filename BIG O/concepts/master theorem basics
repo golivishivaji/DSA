@@ -1,0 +1,53 @@
+# Master Theorem Basics (Simple Version)
+
+## What is the Master Theorem?
+The Master Theorem is a shortcut to find how fast a "divide and conquer" algorithm runs. These algorithms break a big problem into smaller pieces, solve them, and combine the answers.
+
+It works for problems where:
+- You divide into 'a' subproblems, each of size n/b.
+- Solving each subproblem takes T(n/b) time.
+- Combining the answers takes f(n) time.
+
+The total time is: T(n) = a * T(n/b) + f(n)
+
+## The Three Cases (Simple Rules)
+We compare f(n) to n raised to the power of (log_b a).
+
+First, calculate: log_b a = (log a) / (log b)
+
+Then:
+- **Case 1:** If f(n) grows slower than n^(log_b a), then total time is about n^(log_b a)
+- **Case 2:** If f(n) is about the same as n^(log_b a), then total time is n^(log_b a) * log n
+- **Case 3:** If f(n) grows faster than n^(log_b a), then total time is about f(n)
+
+## Simple Examples
+
+### Example 1: Binary Search
+Imagine searching in a sorted list by always checking the middle.
+
+- a=1 (1 subproblem), b=2 (half size), f(n)=1 (check one item)
+- log_2 1 = 0, so compare f(n)=1 to n^0=1
+- Same, so Case 2: Time is log n
+
+### Example 2: Merge Sort
+Sorting by splitting into two halves, sorting each, then merging.
+
+- a=2, b=2, f(n)=n (merging takes n time)
+- log_2 2 = 1, so compare f(n)=n to n^1=n
+- Same, so Case 2: Time is n log n
+
+### Example 3: Simple Divide
+Suppose we divide into 3 parts and combine in constant time.
+
+- a=3, b=2, f(n)=1
+- log_2 3 ≈ 1.58, so n^1.58 vs f(n)=1
+- 1 grows slower, so Case 1: Time is n^1.58
+
+## When to Use It
+- For algorithms that split problems evenly.
+- When you see T(n) = a T(n/b) + f(n)
+
+## Easy Tips
+- Think of it as: If splitting dominates, use Case 1. If combining dominates, use Case 3. If balanced, Case 2.
+- Practice with merge sort and binary search first.
+- Don't worry about exact math; focus on which grows faster.

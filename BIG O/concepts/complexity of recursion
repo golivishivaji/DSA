@@ -1,0 +1,86 @@
+# Complexity of Recursion
+
+## Introduction
+Recursion involves functions calling themselves. Analyzing complexity requires understanding the recursion tree: how many calls are made and how deep the stack goes.
+
+## Time Complexity
+Time complexity depends on the number of recursive calls and work per call.
+
+### Recursion Tree Method
+- Draw the tree of calls.
+- Count total nodes (calls) and work per level.
+- Sum the work across all levels.
+
+### Example: Factorial
+```java
+public static int factorial(int n) {
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+}
+```
+- Calls: n times
+- Work per call: O(1)
+- Total: O(n)
+
+### Example: Fibonacci (Naive)
+```java
+public static int fib(int n) {
+    if (n <= 1) return n;
+    return fib(n - 1) + fib(n - 2);
+}
+```
+- Calls: Exponential (2^n)
+- Work: O(1) per call
+- Total: O(2^n)
+
+### Example: Binary Search (Recursive)
+```java
+public static int binarySearch(int[] arr, int target, int left, int right) {
+    if (left > right) return -1;
+    int mid = left + (right - left) / 2;
+    if (arr[mid] == target) return mid;
+    else if (arr[mid] < target) return binarySearch(arr, target, mid + 1, right);
+    else return binarySearch(arr, target, left, mid - 1);
+}
+```
+- Calls: O(log n)
+- Total: O(log n)
+
+## Space Complexity
+Space includes stack space for calls and any extra space used.
+
+### Stack Space
+- Each call adds a frame to the stack.
+- Depth is the maximum recursion depth.
+
+**Example:** Factorial - O(n) stack space.
+
+**Example:** Fibonacci - O(n) stack space.
+
+**Tail Recursion:** Can be optimized to O(1) stack space.
+
+## Advanced: Memoization
+Memoization stores results to avoid recomputation.
+
+**Example:** Fibonacci with Memoization
+```java
+public static int fibMemo(int n, int[] memo) {
+    if (n <= 1) return n;
+    if (memo[n] != 0) return memo[n];
+    memo[n] = fibMemo(n - 1, memo) + fibMemo(n - 2, memo);
+    return memo[n];
+}
+```
+- Time: O(n)
+- Space: O(n) for memo + O(n) stack
+
+## Common Mistakes
+- Forgetting stack space.
+- Counting only leaf nodes, not all calls.
+- Not recognizing overlapping subproblems.
+
+## Tips
+- Use recursion tree for time analysis.
+- Check for tail recursion to optimize space.
+- Memoize to reduce exponential time.
+- Base cases stop recursion; ensure they are reached.

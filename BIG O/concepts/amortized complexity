@@ -1,0 +1,54 @@
+# Amortized Complexity
+
+## What It Means
+Amortized complexity describes the average cost of operations over a sequence of actions. Even if one operation is expensive, the average cost per operation can still be low if expensive steps happen rarely.
+
+## Why It Matters (Interview Focus)
+- Interviewers ask about amortized complexity to see if you understand how costs spread over time.
+- It helps explain why some data structures are fast in practice even when occasional operations are slow.
+- Knowing amortized analysis prevents you from mislabeling operations as expensive when they are not.
+
+## Common Examples (Java)
+
+### Example: ArrayList `add()`
+`ArrayList` uses a dynamic array. When the array is full, it resizes (usually doubling capacity), which is O(n). Most `add()` calls are O(1), but resizing is expensive.
+
+**Amortized cost:** O(1)
+
+```java
+import java.util.ArrayList;
+
+ArrayList<Integer> list = new ArrayList<>();
+for (int i = 0; i < 100; i++) {
+    list.add(i); // amortized O(1)
+}
+```
+
+### Example: HashMap `put()`
+Most `put()` operations are O(1) average, but when the map resizes (rehashes), it becomes O(n) for that operation.
+
+**Amortized cost:** O(1) average
+
+```java
+import java.util.HashMap;
+
+HashMap<String, Integer> map = new HashMap<>();
+for (int i = 0; i < 1000; i++) {
+    map.put("key" + i, i); // amortized O(1)
+}
+```
+
+## Key Interview Points
+- **Explain the difference between worst-case and amortized cost.** Worst-case might be O(n), but amortized cost can be O(1).
+- **Show the accounting idea:** Spread the expensive operation cost across many cheap operations.
+- **Mention real structures:** Dynamic arrays, hash tables, and some stack/queue implementations.
+
+## Common Mistakes
+- Treating a single expensive operation as representative of every operation.
+- Forgetting that amortized analysis still assumes a sequence of operations.
+- Confusing amortized with average-case (different concepts).
+
+## Quick Checklist
+- Is there a rare expensive operation (resize, rehash)? ✅
+- Are most operations cheap and repeated many times? ✅
+- Can the expensive cost be spread across multiple operations? ✅

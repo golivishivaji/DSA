@@ -1,0 +1,59 @@
+# Constant Time (O(1))
+
+## What It Means
+Constant time means an operation takes the same amount of time no matter how big the input is. The runtime does not depend on the size of the input.
+
+## Why It Matters in Interviews
+- Interviewers often ask you to identify or improve Big O.
+- Being able to spot O(1) operations shows you understand how algorithms scale.
+- Many data structure operations (like hash table lookups) are O(1) on average.
+
+## Common O(1) Operations (Java)
+- Accessing an array element by index: `arr[i]`
+- Reading or writing a variable: `int x = 5;`
+- Basic arithmetic and comparisons: `x + y`, `x > y`
+- Pushing/popping from a stack (array-based or linked list-based)
+
+### Example: Array Access
+```java
+int getFirstElement(int[] arr) {
+    return arr[0]; // O(1)
+}
+```
+
+### Example: HashMap Lookup (Average Case)
+```java
+import java.util.HashMap;
+
+HashMap<String, Integer> map = new HashMap<>();
+map.put("key", 42);
+int value = map.get("key"); // O(1) average
+```
+
+## Interview Tips
+- **Ask about assumptions:** If they say "most cases" or "average case", clarify if they mean average-case complexity (e.g., hash maps).
+- **Know when it's not O(1):** Some operations look constant but are not (e.g., resizing an array list, or computing `size()` for a linked list without caching).
+- **Explain trade-offs:** When you choose an O(1) solution, mention space or collision handling (for hash tables) if relevant.
+
+## Common Pitfalls
+- Mistaking simple loops for O(1). (A loop over `n` elements is O(n), not O(1).)
+- Assuming `HashMap.get()` is always O(1); worst case can be O(n) when many collisions occur.
+- Ignoring constant factors in interviews: focus on the growth rate.
+
+## Quick Checklist for O(1) Identification
+- Does the operation touch only a fixed number of elements? ✅
+- Does the operation avoid loops or recursion over the input size? ✅
+- Is there any hidden cost (like resizing or rehashing)? ❌ Check carefully.
+
+## Why O(1) Is Valuable
+- Algorithms with O(1) steps are the fastest possible in terms of growth.
+- Many core data structure operations (stack/queue push/pop, map lookup, direct indexing) are expected to be O(1) and are often discussed in interviews.
+
+---
+
+### Quick Sample Interview Question
+**Q:** "How would you check if a number is even?"  
+**A:** `return n % 2 == 0;` — O(1) time, O(1) space.
+
+**Q:** "What is the time complexity of `ArrayList.add(item)`?"  
+**A:** Amortized O(1), but occasional resize makes individual adds O(n).

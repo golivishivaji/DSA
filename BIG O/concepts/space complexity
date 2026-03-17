@@ -1,0 +1,108 @@
+# Space Complexity
+
+## Introduction
+Space complexity measures how much memory (or space) an algorithm uses as the input size grows. It's part of Big O notation and helps us understand if an algorithm is memory-efficient.
+
+## Why Space Complexity Matters
+Some algorithms use a lot of extra memory, which can be a problem for large inputs or limited devices. Space complexity helps us choose algorithms that fit our memory constraints.
+
+## Basic Space Complexities
+
+### O(1) - Constant Space
+The algorithm uses the same amount of extra space no matter how big the input is. It doesn't create new data structures that grow with input.
+
+**Example:** Swapping two variables or finding the maximum in an array without extra storage.
+
+### O(n) - Linear Space
+The extra space grows directly with the input size. Usually happens when we create a new array or list of the same size as input.
+
+**Example:** Creating a copy of an array or using a hash set to store unique elements.
+
+### O(n²) - Quadratic Space
+The extra space grows with the square of the input size. Common in algorithms that use 2D arrays or matrices.
+
+**Example:** Storing a distance matrix for all pairs of points.
+
+## How to Calculate Space Complexity
+1. Count the extra space used (not counting the input itself).
+2. Express it in terms of the input size (n).
+3. Ignore constants and lower-order terms.
+4. Focus on the dominant term.
+
+**Example:** If you create an array of size n, it's O(n) space.
+
+## Examples
+
+### Example 1: Sum of Array
+```java
+public static int sumArray(int[] arr) {
+    int total = 0; // O(1) space
+    for (int num : arr) {
+        total += num;
+    }
+    return total;
+}
+```
+Space: O(1) - only a few variables.
+
+### Example 2: Reverse Array
+```java
+public static int[] reverseArray(int[] arr) {
+    int[] result = new int[arr.length]; // O(n) space
+    for (int i = 0; i < arr.length; i++) {
+        result[i] = arr[arr.length - 1 - i];
+    }
+    return result;
+}
+```
+Space: O(n) - new array of same size.
+
+### Example 3: Fibonacci with Memoization
+```java
+public static int fib(int n) {
+    int[] memo = new int[n + 1]; // O(n) space
+    memo[1] = 1;
+    for (int i = 2; i <= n; i++) {
+        memo[i] = memo[i - 1] + memo[i - 2];
+    }
+    return memo[n];
+}
+```
+Space: O(n) - array to store results.
+
+## Advanced Concepts
+
+### Recursion and Stack Space
+Recursive functions use stack space for each call. The space complexity includes this stack usage.
+
+**Example:** Factorial recursion
+```java
+public static int factorial(int n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+```
+Space: O(n) - stack depth is n.
+
+### In-Place Algorithms
+These modify the input directly without extra space. Often O(1) extra space.
+
+**Example:** Reversing an array in place by swapping elements.
+
+### Trade-offs
+Sometimes we trade time for space or vice versa. A space-efficient algorithm might be slower, and a fast algorithm might use more memory.
+
+### Big O for Space
+Same rules as time complexity: focus on worst case, ignore constants.
+
+### Common Mistakes
+- Forgetting to count recursive stack space
+- Not realizing that some data structures (like hash maps) use O(n) space
+- Confusing space complexity with time complexity
+
+### Tips for Better Space Usage
+- Use in-place operations when possible
+- Choose data structures wisely (array vs linked list)
+- Consider iterative solutions over recursive ones for deep recursion

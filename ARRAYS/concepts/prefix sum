@@ -1,0 +1,419 @@
+# Prefix Sum - Complete Guide (Basic to Advanced)
+
+---
+
+## 📌 Table of Contents
+1. [Basic Concepts](#basic-concepts)
+2. [Core Mechanism](#core-mechanism)
+3. [Basic Implementation](#basic-implementation)
+4. [Intermediate Applications](#intermediate-applications)
+5. [Advanced Concepts](#advanced-concepts)
+6. [Time & Space Complexity](#time--space-complexity)
+7. [Practice Problems](#practice-problems)
+
+---
+
+## Basic Concepts
+
+### What is Prefix Sum?
+
+**Prefix Sum** is a preprocessing technique where we precompute cumulative sums of array elements. Instead of calculating the sum of a range every time (which is O(n)), we can answer range sum queries in O(1) time.
+
+### Real-World Analogy
+Think of it like a speedometer trip meter:
+- **Original Array**: Daily distance traveled [10, 20, 15, 30, 25]
+- **Prefix Sum**: Cumulative distance [10, 30, 45, 75, 100]
+- **Query**: "How far did I travel from day 2 to day 4?" → Just subtract!
+
+### Example
+```
+Original Array:     [3, 8, 6, 7, 4]
+Index:               0  1  2  3  4
+
+Prefix Sum:         [3, 11, 17, 24, 28]
+(cumulative totals at each position)
+```
+
+---
+
+## Core Mechanism
+
+### 1️⃣ Building Prefix Sum
+
+**Mathematical Formula:**
+```
+prefix[i] = prefix[i-1] + arr[i]
+prefix[0] = arr[0]
+```
+
+**Step-by-step Example:**
+```
+arr = [3, 8, 6, 7, 4]
+
+prefix[0] = 3
+prefix[1] = prefix[0] + arr[1] = 3 + 8 = 11
+prefix[2] = prefix[1] + arr[2] = 11 + 6 = 17
+prefix[3] = prefix[2] + arr[3] = 17 + 7 = 24
+prefix[4] = prefix[3] + arr[4] = 24 + 4 = 28
+```
+
+### 2️⃣ Range Sum Query
+
+**Formula:** Sum of elements from index L to R (inclusive)
+```
+sum(L, R) = prefix[R] - prefix[L-1]
+```
+
+**Example:**
+```
+Find sum from index 1 to 3:
+sum(1, 3) = prefix[3] - prefix[0]
+          = 24 - 3
+          = 21
+          
+Verification: arr[1] + arr[2] + arr[3] = 8 + 6 + 7 = 21 ✓
+```
+
+### 3️⃣ Edge Cases
+- Query from index 0: `sum(0, R) = prefix[R]`
+- Single element: `sum(i, i) = prefix[i] - prefix[i-1]`
+
+---
+
+## Basic Implementation
+
+### Java - 1D Prefix Sum
+
+```java
+public class PrefixSum1D {
+    
+    // Build prefix sum array
+    public static int[] buildPrefixSum(int[] arr) {
+        int n = arr.length;
+        int[] prefix = new int[n];
+        prefix[0] = arr[0];
+        
+        for (int i = 1; i < n; i++) {
+            prefix[i] = prefix[i-1] + arr[i];
+        }
+        return prefix;
+    }
+    
+    // Range sum query
+    public static int rangeSum(int[] prefix, int left, int right) {
+        if (left == 0) {
+            return prefix[right];
+        }
+        return prefix[right] - prefix[left - 1];
+    }
+    
+    public static void main(String[] args) {
+        int[] arr = {3, 8, 6, 7, 4};
+        int[] prefix = buildPrefixSum(arr);
+        
+        System.out.println("Array: " + Arrays.toString(arr));
+        System.out.println("Prefix: " + Arrays.toString(prefix));
+        System.out.println("Sum(1,3): " + rangeSum(prefix, 1, 3)); // Returns 21
+    }
+}
+```
+
+**Output:**
+```
+Array: [3, 8, 6, 7, 4]
+Prefix: [3, 11, 17, 24, 28]
+Sum(1,3): 21
+```
+
+---
+
+## Intermediate Applications
+
+### Problem 1: Running Sum of 1D Array
+
+**Definition:** Create array where each element is sum of all elements up to that index.
+
+```java
+class Solution {
+    public int[] runningSum(int[] nums) {
+        int[] result = new int[nums.length];
+        result[0] = nums[0];
+        
+        for (int i = 1; i < nums.length; i++) {
+            result[i] = result[i-1] + nums[i];
+        }
+        return result;
+    }
+}
+```
+
+**Space Optimization:** Can modify array in-place
+```java
+for (int i = 1; i < nums.length; i++) {
+    nums[i] += nums[i-1];
+}
+```
+
+### Problem 2: Subarray Sum Equals K
+
+**Task:** Find number of subarrays that sum to K
+
+**Naive Approach:** O(n²) - check all subarrays
+```
+Sum at index i - Sum at index j = K
+→ Sum at index i = K + Sum at index j
+```
+
+**Optimized - Using HashMap with Prefix Sum:**
+```java
+public int subarraySum(int[] nums, int k) {
+    Map<Integer, Integer> map = new HashMap<>();
+    map.put(0, 1); // Base case: prefix sum 0
+    
+    int count = 0;
+    int prefixSum = 0;
+    
+    for (int num : nums) {
+        prefixSum += num;
+        
+        // Check if (prefixSum - k) exists
+        if (map.containsKey(prefixSum - k)) {
+            count += map.get(prefixSum - k);
+        }
+        
+        // Store current prefix sum
+        map.put(prefixSum, map.getOrDefault(prefixSum, 0) + 1);
+    }
+    
+    return count;
+}
+```
+
+**Time:** O(n) | **Space:** O(n)
+
+### Problem 3: Richest Customer Wealth
+
+**Task:** Find maximum sum in any row (each row = wealth of each customer)
+
+```java
+class Solution {
+    public int maximumWealth(int[][] accounts) {
+        int maxWealth = 0;
+        
+        for (int[] account : accounts) {
+            int wealth = 0;
+            for (int money : account) {
+                wealth += money;
+            }
+            maxWealth = Math.max(maxWealth, wealth);
+        }
+        
+        return maxWealth;
+    }
+}
+```
+
+---
+
+## Advanced Concepts
+
+### 2D Prefix Sum (Range Sum in Matrix)
+
+**Problem:** Find sum of rectangle from (r1, c1) to (r2, c2)
+
+**Building 2D Prefix Sum:**
+```
+prefix[i][j] = arr[i][j] + prefix[i-1][j] + prefix[i][j-1] - prefix[i-1][j-1]
+```
+
+**Visual Example:**
+```
+Original Matrix:        2D Prefix Sum:
+[1, 2, 3]              [1,  3,  6]
+[4, 5, 6]      →       [5, 12, 21]
+[7, 8, 9]              [12, 27, 45]
+```
+
+**Retrieving Rectangle Sum:**
+```
+sum(r1, c1, r2, c2) = prefix[r2][c2] 
+                    - prefix[r1-1][c2] 
+                    - prefix[r2][c1-1] 
+                    + prefix[r1-1][c1-1]
+```
+
+**Java Implementation:**
+```java
+class NumMatrix {
+    int[][] prefix;
+    
+    public NumMatrix(int[][] matrix) {
+        int rows = matrix.length;
+        int cols = matrix[0].length;
+        
+        prefix = new int[rows + 1][cols + 1];
+        
+        for (int i = 1; i <= rows; i++) {
+            for (int j = 1; j <= cols; j++) {
+                prefix[i][j] = matrix[i-1][j-1] 
+                             + prefix[i-1][j] 
+                             + prefix[i][j-1] 
+                             - prefix[i-1][j-1];
+            }
+        }
+    }
+    
+    public int sumRegion(int row1, int col1, int row2, int col2) {
+        return prefix[row2+1][col2+1] 
+             - prefix[row1][col2+1] 
+             - prefix[row2+1][col1] 
+             + prefix[row1][col1];
+    }
+}
+```
+
+### 3️⃣ Advanced Pattern: Where Sum Increases
+
+**Problem:** Find indices where cumulative sum increases
+
+```java
+public List<Integer> findIndices(int[] nums) {
+    List<Integer> result = new ArrayList<>();
+    int prefixSum = 0;
+    int maxSum = 0;
+    
+    for (int i = 0; i < nums.length; i++) {
+        prefixSum += nums[i];
+        if (prefixSum > maxSum) {
+            result.add(i);
+            maxSum = prefixSum;
+        }
+    }
+    
+    return result;
+}
+```
+
+### 4️⃣ Advanced: Prefix Sum with Updates (Difference Array)
+
+**Problem:** Handle range updates efficiently
+
+**Difference Array Technique:**
+```
+Instead of updating range [L, R], just:
+- Add value at index L
+- Subtract value at index R+1
+
+Then compute prefix sum to get final array
+```
+
+**Example:**
+```java
+public int[] getModifiedArray(int length, int[][] updates) {
+    int[] diff = new int[length];
+    
+    // Build difference array
+    for (int[] update : updates) {
+        int start = update[0];
+        int end = update[1];
+        int val = update[2];
+        
+        diff[start] += val;
+        if (end + 1 < length) {
+            diff[end + 1] -= val;
+        }
+    }
+    
+    // Convert to actual values using prefix sum
+    int[] result = new int[length];
+    result[0] = diff[0];
+    for (int i = 1; i < length; i++) {
+        result[i] = result[i-1] + diff[i];
+    }
+    
+    return result;
+}
+```
+
+**Time:** O(m + n) where m = updates, n = length
+
+---
+
+## Time & Space Complexity
+
+### Comparison Table
+
+| Operation | Naive | With Prefix Sum |
+|-----------|-------|-----------------|
+| **Build** | - | O(n) |
+| **Range Sum Query** | O(n) | O(1) |
+| **Space** | O(1) | O(n) |
+
+### When to Use Prefix Sum?
+- ✅ Multiple range queries on same array
+- ✅ Need to optimize query from O(n) to O(1)
+- ✅ 2D/3D matrix sum queries
+- ✅ Cumulative statistics needed
+
+### When NOT to Use?
+- ❌ Array updates frequently
+- ❌ Only 1-2 range queries
+- ❌ Memory is critical
+
+---
+
+## Practice Problems
+
+### Easy
+1. **Running Sum of 1D Array** - LeetCode 1480
+   - Build and return prefix sum
+
+2. **Shuffle the Array** - LeetCode 1470
+   - Use prefix sum for validation
+
+3. **Richest Customer Wealth** - LeetCode 1672
+   - Simple row sum calculation
+
+### Medium
+4. **Subarray Sum Equals K** - LeetCode 560
+   - Prefix sum + HashMap = O(n)
+
+5. **Product of Array Except Self** - LeetCode 238
+   - Use prefix and suffix products
+
+6. **Range Sum Query 2D - Immutable** - LeetCode 304
+   - 2D prefix sum implementation
+
+7. **Maximum Subarray** - LeetCode 53
+   - Variant with Kadane's algorithm
+
+### Hard
+8. **Largest Rectangle in Histogram** - LeetCode 84
+   - Combined with stack
+
+9. **Max Sum of Rectangle in Matrix** - LeetCode 363
+   - 2D prefix sum + Kadane's
+
+10. **Subarrays with Product Less Than K** - LeetCode 713
+    - Prefix product with sliding window
+
+---
+
+## Key Takeaways
+
+🎯 **Core Idea:**
+- Precompute cumulative sums to answer range queries in O(1)
+
+🔄 **Formula:**
+- Build: `prefix[i] = prefix[i-1] + arr[i]`
+- Query: `sum(L, R) = prefix[R] - prefix[L-1]`
+
+📊 **Variations:**
+- 1D, 2D, 3D prefix sums
+- Difference arrays for range updates
+- Combined with HashMap for subarray problems
+
+💡 **Pro Tips:**
+- Always handle boundary cases (L=0)
+- Consider in-place modifications for space optimization
+- Combine with other techniques for harder problems

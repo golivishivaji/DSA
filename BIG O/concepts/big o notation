@@ -1,0 +1,42 @@
+# Big O Notation
+
+## 1. What is Big-O?
+
+### Definition
+Big-O notation describes how fast an algorithm runs when the input size grows.
+
+### Simple Explanation
+In simple words: Big-O tells us how the running time of a program increases as input increases.
+
+### Example
+- If we have an array of 10 numbers, the program runs fast.
+- If we have 10 million numbers, the program becomes slower.
+
+Big-O helps us predict this growth.
+
+## 2. Why Big-O Exists
+
+When solving problems, there may be many solutions.
+
+### Example Problem
+Find number 7 in an array.
+
+### Solutions
+- **Solution 1:** Check every element
+- **Solution 2:** Use binary search
+
+Both work, but which is better for large inputs? Big-O helps answer this.
+
+## 3. Real World Analogy
+
+Imagine searching for a book in a library.
+
+### Method 1 — Random Search
+You check each book one by one. Worst case: check all books. Time grows linearly.
+
+### Method 2 — Sorted Shelves
+Books are arranged alphabetically. You go to the middle shelf and narrow down. Time grows logarithmically.
+
+### Big-O Notations
+- Method 1: O(n)
+- Method 2: O(log n)

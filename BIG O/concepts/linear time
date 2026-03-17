@@ -1,0 +1,81 @@
+# Linear Time (O(n))
+
+## What It Means
+Linear time means the runtime grows directly with the size of the input. If you double the input size, the work roughly doubles.
+
+## Why It Matters (Interview Focus)
+- Many common algorithms are O(n), so interviewers expect you to recognize and explain them.
+- It's often the best you can do when you must inspect every element of the input.
+- Knowing when an algorithm is O(n) helps you avoid slower solutions like O(n²).
+
+## Common O(n) Patterns
+- **Single loop over input:** Scanning an array once.
+- **Linear pass + constant work per element:** Counting, finding max/min, or checking conditions.
+- **Two-pointer algorithms (one pass):** Sliding window, partitioning an array.
+
+## Java Examples
+
+### Example: Find Maximum Value
+```java
+public static int findMax(int[] arr) {
+    int max = arr[0];
+    for (int i = 1; i < arr.length; i++) {
+        if (arr[i] > max) {
+            max = arr[i];
+        }
+    }
+    return max;
+}
+```
+- Time: O(n)
+- Space: O(1)
+
+### Example: Count Frequencies Using HashMap
+```java
+import java.util.HashMap;
+
+public static HashMap<Integer, Integer> countFreq(int[] arr) {
+    HashMap<Integer, Integer> freq = new HashMap<>();
+    for (int num : arr) {
+        freq.put(num, freq.getOrDefault(num, 0) + 1);
+    }
+    return freq;
+}
+```
+- Time: O(n) average (assuming O(1) map operations)
+- Space: O(n)
+
+### Example: Two-Pointer Technique (Pair Sum)
+```java
+public static boolean hasPairWithSum(int[] arr, int target) {
+    int left = 0, right = arr.length - 1;
+    while (left < right) {
+        int sum = arr[left] + arr[right];
+        if (sum == target) {
+            return true;
+        } else if (sum < target) {
+            left++;
+        } else {
+            right--;
+        }
+    }
+    return false;
+}
+```
+- Requires sorted input
+- Time: O(n)
+
+## Interview Tips
+- **Check if you really need to inspect all elements.** If yes, O(n) may be optimal.
+- **Avoid nested loops** when a single loop suffices.
+- **Clarify input assumptions** (e.g., sorted vs unsorted) to justify O(n) solutions.
+
+## Common Mistakes
+- Assuming any loop is O(n); nested loops are O(n²).
+- Overlooking hidden costs (e.g., sorting before a linear scan makes it O(n log n)).
+- Forgetting that hash table operations are average-case O(1), so combined loops can still be O(n).
+
+## Quick Interview Checklist
+- Does the algorithm touch each element at most a constant number of times? ✅
+- Is there any nested iteration over the input? ❌
+- Are any non-linear preprocessing steps required (e.g., sorting)? ❌

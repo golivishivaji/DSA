@@ -1,0 +1,79 @@
+# Time Complexity
+
+## Introduction
+Time complexity is a way to measure how long an algorithm takes to run as the input size grows. It's part of Big O notation and helps us compare different solutions to problems.
+
+## Why Time Complexity Matters
+Different algorithms can solve the same problem, but some are faster than others. Time complexity helps us choose the best one for large inputs.
+
+## Basic Time Complexities
+
+### O(1) - Constant Time
+The algorithm takes the same time no matter how big the input is. Like looking up a value in an array by index.
+
+**Example:** Accessing the first element of an array.
+
+### O(log n) - Logarithmic Time
+The time grows slowly as input size increases. Common in algorithms that divide the problem in half each time.
+
+**Example:** Binary search in a sorted array.
+
+### O(n) - Linear Time
+The time grows directly with the input size. You process each element once.
+
+**Example:** Finding the maximum value in an unsorted array.
+
+### O(n log n) - Linearithmic Time
+A mix of linear and logarithmic. Common in efficient sorting algorithms.
+
+**Example:** Merge sort or quicksort.
+
+### O(n²) - Quadratic Time
+The time grows with the square of the input size. Happens when you have nested loops.
+
+**Example:** Bubble sort or checking every pair in a list.
+
+### O(2^n) - Exponential Time
+The time doubles with each increase in input size. Usually too slow for large inputs.
+
+**Example:** Solving the traveling salesman problem with brute force.
+
+## How to Calculate Time Complexity
+1. Count the number of operations (like comparisons, assignments).
+2. Express it in terms of the input size (n).
+3. Ignore constants and lower-order terms.
+4. Focus on the dominant term.
+
+**Example:** For a loop that runs n times, each doing constant work: O(n).
+
+## Best, Average, and Worst Case
+- **Best Case:** The fastest possible scenario.
+- **Average Case:** The typical scenario.
+- **Worst Case:** The slowest possible scenario.
+
+We usually focus on worst case for guarantees.
+
+## Advanced Concepts
+
+### Amortized Analysis
+Some operations are expensive but rare. Over time, the average cost is low.
+
+**Example:** Dynamic arrays (like ArrayList) resize occasionally, but amortized cost is O(1) per operation.
+
+### Space Complexity
+Similar to time complexity, but measures memory usage instead of time.
+
+### Big O vs Big Theta vs Big Omega
+- Big O: Upper bound (worst case)
+- Big Omega: Lower bound (best case)
+- Big Theta: Tight bound (both upper and lower)
+
+### Common Mistakes
+- Forgetting that constants don't matter: O(2n) = O(n)
+- Not considering the worst case
+- Confusing time complexity with actual running time
+
+### Tips for Better Algorithms
+- Prefer O(n log n) over O(n²) for sorting
+- Use hash tables for O(1) lookups when possible
+- Avoid exponential algorithms unless n is very small
